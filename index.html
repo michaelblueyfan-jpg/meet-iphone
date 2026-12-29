@@ -55,7 +55,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     }
 
-    /* Full-screen overlays */
+    /* Full-screen transitions */
     .screen {
       position: fixed;
       inset: 0;
@@ -72,41 +72,47 @@
       pointer-events: auto;
     }
 
-    /* Still there screen */
+    /* Still there screensaver */
     #idleScreen {
       background: #fff;
       color: #000;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
     }
 
     .idle-content {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 28px;
+      justify-content: center;
+      gap: 24px;
       text-align: center;
-      padding: 30px;
+      padding: 24px;
     }
 
     .idle-title {
-      font-size: clamp(38px, 9vw, 58px);
+      font-size: clamp(36px, 8vw, 48px);
       font-weight: 600;
       letter-spacing: -0.055em;
     }
 
-    .idle-subtitle {
-      color: #86868b;
-      font-size: 16px;
-      letter-spacing: -0.01em;
+    /* Countdown circle */
+    .countdown-wrap {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .countdown-ring {
-      width: 58px;
-      height: 58px;
-      animation: ringSpin 1.2s linear infinite;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: ringSpin 1.5s linear infinite;
     }
 
     .countdown-ring circle {
@@ -120,10 +126,25 @@
     }
 
     .countdown-progress {
-      stroke: #86868b;
+      stroke: #88888d;
       stroke-dasharray: 150;
       stroke-dashoffset: 0;
+      transform: rotate(-90deg);
+      transform-origin: center;
       animation: countdown 20s linear forwards;
+    }
+
+    .countdown-number {
+      font-size: 23px;
+      font-weight: 500;
+      color: #222;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .idle-subtitle {
+      color: #86868b;
+      font-size: 16px;
+      letter-spacing: -0.01em;
     }
 
     @keyframes ringSpin {
@@ -190,6 +211,7 @@
   <!-- Homepage -->
   <main class="w-full max-w-[420px] mx-auto px-6 py-8 flex flex-col items-center">
 
+    <!-- Apple Logo -->
     <header class="mb-5">
       <a href="#top" aria-label="Apple" class="inline-block transition-opacity hover:opacity-75">
         <svg height="32" viewBox="0 0 17 20" fill="#000" xmlns="http://www.w3.org/2000/svg">
@@ -198,12 +220,15 @@
       </a>
     </header>
 
+    <!-- Main Heading -->
     <h1 class="text-center font-bold text-[40px] sm:text-[42px] leading-[1.08] tracking-[-0.03em] text-black mb-8 select-none">
       Discover the<br>new<br>iPhone 14 Pro
     </h1>
 
+    <!-- Two-column cards -->
     <div class="grid grid-cols-2 gap-4 w-full mb-4">
 
+      <!-- Compare models -->
       <button type="button" class="promo-card w-full px-3 py-6 flex flex-col items-center justify-between min-h-[168px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-black/10">
         <span class="text-[17px] font-semibold leading-[1.22] tracking-[-0.015em] text-center text-black mt-1">
           Compare<br>models
@@ -222,6 +247,7 @@
         </div>
       </button>
 
+      <!-- View pricing -->
       <button type="button" class="promo-card w-full px-3 py-6 flex flex-col items-center justify-between min-h-[168px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-black/10">
         <span class="text-[17px] font-semibold leading-[1.22] tracking-[-0.015em] text-center text-black mt-3">
           View pricing
@@ -237,6 +263,7 @@
 
     </div>
 
+    <!-- Explore features -->
     <section class="promo-card w-full overflow-hidden pt-6 px-4 pb-0 flex flex-col items-center cursor-pointer">
       <h2 class="text-[17px] font-semibold tracking-[-0.015em] text-center text-black mb-5">
         Explore features
@@ -256,13 +283,22 @@
   <!-- Still there screensaver -->
   <div id="idleScreen" class="screen">
     <div class="idle-content">
-      <svg class="countdown-ring" viewBox="0 0 58 58" aria-hidden="true">
-        <circle class="countdown-track" cx="29" cy="29" r="24"/>
-        <circle class="countdown-progress" cx="29" cy="29" r="24"/>
-      </svg>
 
       <div class="idle-title">Still there?</div>
-      <div class="idle-subtitle">Touch anywhere to continue</div>
+
+      <div class="countdown-wrap">
+        <svg class="countdown-ring" viewBox="0 0 58 58" aria-hidden="true">
+          <circle class="countdown-track" cx="29" cy="29" r="24"/>
+          <circle class="countdown-progress" cx="29" cy="29" r="24"/>
+        </svg>
+
+        <span id="countdownNumber" class="countdown-number">20</span>
+      </div>
+
+      <div class="idle-subtitle">
+        Touch anywhere to continue
+      </div>
+
     </div>
   </div>
 
@@ -291,14 +327,18 @@
     const demoScreen = document.getElementById("demoScreen");
     const demoVideo = document.getElementById("demoVideo");
     const videoLoading = document.getElementById("videoLoading");
+    const countdownNumber = document.getElementById("countdownNumber");
+    const countdownRing = document.querySelector(".countdown-progress");
 
     let idleTimer;
     let screensaverTimer;
+    let countdownInterval;
     let currentScreen = "home";
 
     function resetIdleTimer() {
       clearTimeout(idleTimer);
       clearTimeout(screensaverTimer);
+      clearInterval(countdownInterval);
 
       if (currentScreen !== "home") return;
 
@@ -311,11 +351,30 @@
       currentScreen = "idle";
       idleScreen.classList.add("active");
 
+      let remaining = 20;
+      countdownNumber.textContent = remaining;
+
+      // Restart the circular countdown animation.
+      countdownRing.style.animation = "none";
+      void countdownRing.offsetWidth;
+      countdownRing.style.animation = "countdown 20s linear forwards";
+
+      countdownInterval = setInterval(() => {
+        remaining--;
+        countdownNumber.textContent = remaining;
+
+        if (remaining <= 0) {
+          clearInterval(countdownInterval);
+        }
+      }, 1000);
+
       screensaverTimer = setTimeout(startDemo, SCREENSAVER_DELAY);
     }
 
     function startDemo() {
       if (currentScreen !== "idle") return;
+
+      clearInterval(countdownInterval);
 
       currentScreen = "demo";
       idleScreen.classList.remove("active");
@@ -339,6 +398,7 @@
 
       clearTimeout(idleTimer);
       clearTimeout(screensaverTimer);
+      clearInterval(countdownInterval);
 
       currentScreen = "home";
 
@@ -351,7 +411,7 @@
       resetIdleTimer();
     }
 
-    // Hide loading indicator once video playback begins.
+    // Hide loading indicator when video playback begins.
     demoVideo.addEventListener("playing", () => {
       videoLoading.classList.add("hidden");
     });
@@ -360,18 +420,19 @@
       videoLoading.classList.remove("hidden");
     });
 
-    // Any touch or click on either full-screen screen returns home.
+    // Touching the screensaver returns to the homepage.
     idleScreen.addEventListener("pointerdown", event => {
       event.preventDefault();
       returnHome();
     });
 
+    // Touching the demo returns to the homepage.
     demoScreen.addEventListener("pointerdown", event => {
       event.preventDefault();
       returnHome();
     });
 
-    // Normal homepage activity resets the 20-second idle timer.
+    // Homepage interaction resets the inactivity timer.
     ["pointerdown", "pointermove", "keydown", "wheel"].forEach(eventName => {
       document.addEventListener(eventName, () => {
         if (currentScreen === "home") {
@@ -380,6 +441,7 @@
       }, { passive: true });
     });
 
+    // Start the first inactivity timer.
     resetIdleTimer();
   </script>
 
