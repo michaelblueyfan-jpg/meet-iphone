@@ -1,643 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Explore</title>
-    
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="apple-touch-icon" href="Explore_icon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover the new iPhone 14 Pro</title>
+  <!-- Load Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter as fallback for SF Pro Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Apple-inspired typography and base theme */
+    body {
+      background-color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      color: #000000;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-    <style>
-        :root {
-            --apple-black: #000000;
-            --apple-card-bg: #1c1c1e;
-            --text-white: #f5f5f7;
-            --text-gray: #a1a1a6;
-            --apple-blue: #0071e3;
-        }
+    /* Card styling matching Apple widget aesthetics */
+    .promo-card {
+      background-color: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  box-shadow 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-            -webkit-user-select: none;
-        }
+    .promo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    }
 
-        body {
-            background-color: var(--apple-black);
-            color: var(--text-white);
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            padding: calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 40px);
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .header-section {
-            text-align: center;
-            margin-top: 20px;
-            margin-bottom: 32px;
-        }
-
-        h1 {
-            font-size: 34px;
-            font-weight: 600;
-            letter-spacing: -0.5px;
-            line-height: 1.15;
-            margin-bottom: 6px;
-        }
-
-        .price-text {
-            font-size: 16px;
-            color: var(--text-gray);
-            line-height: 1.4;
-        }
-
-        .badge-row {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-
-        .badge-btn {
-            background: var(--apple-card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 16px;
-            width: 135px;
-            text-align: center;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            transition: transform 0.2s ease;
-        }
-
-        .badge-btn:active {
-            transform: scale(0.96);
-        }
-
-        .badge-svg {
-            width: 32px;
-            height: 32px;
-            fill: none;
-            stroke: var(--text-white);
-            stroke-width: 1.5;
-        }
-
-        .badge-label {
-            font-size: 13px;
-            font-weight: 500;
-            line-height: 1.3;
-        }
-
-        .feed-divider {
-            font-size: 14px;
-            color: var(--text-gray);
-            font-weight: 500;
-            margin-bottom: 24px;
-            text-align: center;
-        }
-
-        .cards-feed {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            width: 100%;
-            max-width: 400px;
-            margin: 0 auto;
-        }
-
-        .feature-card {
-            background: var(--apple-card-bg);
-            border-radius: 24px;
-            padding: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card-title {
-            font-size: 26px;
-            font-weight: 600;
-            letter-spacing: -0.3px;
-            line-height: 1.2;
-            margin-bottom: 20px;
-        }
-
-        .graphic-engine-box {
-            width: 100%;
-            height: 170px;
-            border-radius: 16px;
-            overflow: hidden;
-            position: relative;
-            background: #000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .island-gradient-bg {
-            background: linear-gradient(135deg, #140727 0%, #031424 100%);
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .island-expanded-pill {
-            width: 85%;
-            height: 48px;
-            background: #000000;
-            border-radius: 24px;
-            border: 1.5px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 16px;
-            animation: islandPulseLoop 4s infinite ease-in-out;
-        }
-
-        @keyframes islandPulseLoop {
-            0%, 100% { transform: scale(1); border-color: rgba(255, 255, 255, 0.1); }
-            50% { transform: scale(1.02); border-color: var(--apple-blue); box-shadow: 0 0 12px rgba(0, 113, 227, 0.25); }
-        }
-
-        /* Fixed: Removed continuous spinning loop */
-        .album-art-mock {
-            width: 24px;
-            height: 24px;
-            background: linear-gradient(45deg, #ff3b30, #ff9500);
-            border-radius: 6px;
-        }
-
-        .waveform-container {
-            display: flex;
-            gap: 3px;
-            align-items: center;
-            height: 14px;
-        }
-
-        .wave-bar {
-            width: 2px;
-            height: 100%;
-            background: #34c759;
-            border-radius: 1px;
-            animation: bounceWave 0.8s infinite ease-in-out;
-        }
-        .wave-bar:nth-child(2) { animation-delay: 0.15s; }
-        .wave-bar:nth-child(3) { animation-delay: 0.3s; }
-        .wave-bar:nth-child(4) { animation-delay: 0.45s; }
-
-        @keyframes bounceWave {
-            0%, 100% { transform: scaleY(0.4); }
-            50% { transform: scaleY(1.2); }
-        }
-
-        .aod-clock-element {
-            font-size: 64px;
-            font-weight: 200;
-            color: rgba(255, 255, 255, 0.85);
-            animation: clockDimLoop 5s infinite ease-in-out;
-        }
-
-        @keyframes clockDimLoop {
-            0%, 100% { opacity: 0.85; }
-            50% { opacity: 0.3; }
-        }
-
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-top: 16px;
-            gap: 16px;
-        }
-
-        .card-caption {
-            font-size: 14px;
-            color: var(--text-gray);
-            line-height: 1.4;
-        }
-
-        .plus-action-node {
-            width: 32px;
-            height: 32px;
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .plus-action-node:active {
-            transform: scale(0.9);
-        }
-
-        .plus-action-node svg {
-            width: 14px;
-            height: 14px;
-            fill: none;
-            stroke: var(--text-white);
-            stroke-width: 2;
-        }
-
-        /* Clean Pop-up Overlay Architecture */
-        #details-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--apple-black);
-            z-index: 10000;
-            flex-direction: column;
-            padding: calc(env(safe-area-inset-top) + 20px) 24px env(safe-area-inset-bottom);
-            opacity: 0;
-            transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        #details-overlay.active {
-            opacity: 1;
-        }
-
-        .overlay-island-header {
-            width: 150px;
-            height: 30px;
-            background: #000000;
-            border-radius: 20px;
-            margin: 20px auto 40px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        #details-overlay.active .overlay-island-header {
-            width: 85%;
-            height: 60px;
-            border-radius: 24px;
-            background: #111112;
-            border-color: rgba(255, 255, 255, 0.15);
-        }
-
-        .island-inner-indicator {
-            width: 8px;
-            height: 8px;
-            background: #34c759;
-            border-radius: 50%;
-            opacity: 0;
-            transition: opacity 0.3s ease 0.2s;
-        }
-
-        #details-overlay.active .island-inner-indicator {
-            opacity: 1;
-        }
-
-        .close-overlay-trigger {
-            align-self: flex-end;
-            width: 36px;
-            height: 36px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            margin-bottom: 10px;
-        }
-
-        .overlay-body {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            text-align: center;
-            opacity: 0;
-            transform: translateY(15px);
-            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1) 0.1s;
-        }
-
-        #details-overlay.active .overlay-body {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        #idle-safeguard-panel {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #ffffff;
-            color: #000000;
-            z-index: 20000;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-
-        .safeguard-title {
-            font-size: 28px;
-            font-weight: 500;
-            margin-bottom: 6px;
-        }
-
-        .safeguard-subtitle {
-            font-size: 14px;
-            color: #86868b;
-            margin-bottom: 40px;
-        }
-
-        .countdown-timer-container {
-            position: relative;
-            width: 120px;
-            height: 120px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .countdown-numeric-text {
-            font-size: 32px;
-            font-weight: 400;
-            position: absolute;
-        }
-
-        .progress-ring-svg {
-            transform: rotate(-90deg);
-            width: 120px;
-            height: 120px;
-        }
-
-        .progress-ring-circle {
-            fill: none;
-            stroke: #e5e5ea;
-            stroke-width: 3;
-        }
-
-        .progress-ring-active-bar {
-            fill: none;
-            stroke: #000000;
-            stroke-width: 3;
-            stroke-dasharray: 339.29;
-            stroke-dashoffset: 0;
-            transition: stroke-dashoffset 1s linear;
-        }
-
-        #video-screensaver-panel {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #000;
-            z-index: 25000;
-            opacity: 0;
-            transform: scale(1.05);
-            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        #video-screensaver-panel.visible {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        .screensaver-video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .tap-to-explore-nudge {
-            position: absolute;
-            bottom: calc(env(safe-area-inset-bottom) + 40px);
-            left: 50%;
-            transform: translateX(-50%);
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 14px;
-            font-weight: 400;
-        }
-    </style>
+    .promo-card:active {
+      transform: translateY(-1px) scale(0.985);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex items-center justify-center p-0 sm:p-6">
 
-    <div class="header-section">
-        <h1>Let’s explore<br>iPhone 14 Pro</h1>
-        <div class="price-text">From $999 or $41.62/mo.<br>for 24 mo.</div>
+  <!-- Main mobile-style centered container -->
+  <main class="w-full max-w-[420px] mx-auto px-6 py-8 flex flex-col items-center">
+
+    <!-- Top Header: Apple Logo -->
+    <header class="mb-5">
+      <a href="#top" aria-label="Apple" class="inline-block transition-opacity hover:opacity-75">
+        <svg height="32" viewBox="0 0 17 20" fill="#000000" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13.545 10.606c-.018-2.067 1.688-3.063 1.765-3.112-.965-1.41-2.463-1.602-2.993-1.622-1.266-.13-2.482.752-3.124.752-.655 0-1.652-.736-2.72-.714-1.388.021-2.677.813-3.39 2.055-1.456 2.523-.372 6.248 1.036 8.286.69 1 1.509 2.117 2.583 2.078 1.038-.042 1.433-.667 2.687-.667 1.244 0 1.611.667 2.7.644 1.116-.018 1.82-.999 2.499-1.999.794-1.152 1.118-2.275 1.133-2.334-.025-.01-2.159-.826-2.176-3.367zM11.494 4.534c.573-.695.96-1.658.854-2.62-.826.034-1.835.552-2.426 1.244-.525.611-.989 1.594-.866 2.536.924.071 1.868-.467 2.438-1.16z"/>
+        </svg>
+      </a>
+    </header>
+
+    <!-- Main Hero Heading -->
+    <h1 class="text-center font-bold text-[40px] sm:text-[42px] leading-[1.08] tracking-[-0.03em] text-black mb-8 select-none">
+      Discover the<br>new<br>iPhone 14 Pro
+    </h1>
+
+    <!-- Middle 2-Column Card Grid -->
+    <div class="grid grid-cols-2 gap-4 w-full mb-4">
+
+      <!-- Left Card: Compare models -->
+      <button type="button" class="promo-card w-full px-3 py-6 flex flex-col items-center justify-between min-h-[168px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-black/10">
+        <span class="text-[17px] font-semibold leading-[1.22] tracking-[-0.015em] text-center text-black mt-1">
+          Compare<br>models
+        </span>
+        <!-- Minimalist line-art SVG: 3 overlapping/side-by-side iPhones -->
+        <div class="mt-4 flex items-end justify-center">
+          <svg width="68" height="46" viewBox="0 0 68 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Leftmost (Largest) iPhone -->
+            <rect x="4" y="4" width="21" height="39" rx="3.5" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
+            <rect x="11.5" y="6.8" width="6" height="1.6" rx="0.8" fill="#000000"/>
+            <!-- Middle (Medium) iPhone -->
+            <rect x="27.5" y="7" width="18" height="36" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
+            <rect x="33.8" y="9.6" width="5.4" height="1.5" rx="0.75" fill="#000000"/>
+            <!-- Rightmost (Smallest) iPhone -->
+            <rect x="48" y="10.5" width="15.5" height="32.5" rx="2.8" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
+            <rect x="53.2" y="13" width="5" height="1.4" rx="0.7" fill="#000000"/>
+            <!-- Small dark bottom border indicator matching reference silhouette -->
+            <path d="M51 43h9.5" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </button>
+
+      <!-- Right Card: View pricing -->
+      <button type="button" class="promo-card w-full px-3 py-6 flex flex-col items-center justify-between min-h-[168px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-black/10">
+        <span class="text-[17px] font-semibold leading-[1.22] tracking-[-0.015em] text-center text-black mt-3">
+          View pricing
+        </span>
+        <!-- Minimalist line-art SVG: Tilted price tag -->
+        <div class="mt-2 mb-1 flex items-center justify-center">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M26.5 10.5H34.5C36.1569 10.5 37.5 11.8431 37.5 13.5V21.5C37.5 22.2956 37.1839 23.0587 36.6213 23.6213L22.6213 37.6213C21.4497 38.7929 19.5503 38.7929 18.3787 37.6213L10.3787 29.6213C9.20711 28.4497 9.20711 26.5503 10.3787 25.3787L24.3787 11.3787C24.9413 10.8161 25.7044 10.5 26.5 10.5Z" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="31.5" cy="16.5" r="2.1" fill="#000000"/>
+          </svg>
+        </div>
+      </button>
+
     </div>
 
-    <div class="badge-row">
-        <div class="badge-btn" onclick="openModal('Compare Models', 'Review detailed display physical sizes and hardware specifications configurations side-by-side.')">
-            <svg class="badge-svg" viewBox="0 0 24 24">
-                <rect x="4" y="3" width="6" height="18" rx="2"/>
-                <rect x="14" y="5" width="6" height="14" rx="2"/>
-            </svg>
-            <span class="badge-label">Compare<br>your model</span>
-        </div>
-        <div class="badge-btn" onclick="openModal('Pricing & Finance', 'Review trade-in value promotions, installment frequencies, and interest eligibility paths.')">
-            <svg class="badge-svg" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9"/>
-                <line x1="12" y1="8" x2="12" y2="16"/>
-                <path d="M10 10h3.5a1.5 1.5 0 0 1 0 3H10"/>
-            </svg>
-            <span class="badge-label">See pricing<br>options</span>
-        </div>
-    </div>
+    <!-- Bottom Full-Width Card: Explore features -->
+    <section class="promo-card w-full overflow-hidden pt-6 px-4 pb-0 flex flex-col items-center cursor-pointer">
+      <h2 class="text-[17px] font-semibold tracking-[-0.015em] text-center text-black mb-5">
+        Explore features
+      </h2>
 
-    <div class="feed-divider">Discover new features and more</div>
+      <!-- iPhone 14 Pro Image -->
+      <div class="w-full flex justify-center items-end mt-auto -mb-[2px]">
+        <img
+          src="14-pro.png"
+          alt="iPhone 14 Pro"
+          class="max-w-full w-[310px] h-auto object-contain block"
+        />
+      </div>
+    </section>
 
-    <div class="cards-feed">
-        <div class="feature-card">
-            <div class="card-title">What’s important,<br>right where<br>you can see it.</div>
-            <div class="graphic-engine-box">
-                <div class="island-gradient-bg">
-                    <div class="island-expanded-pill">
-                        <div class="album-art-mock"></div>
-                        <span style="font-size: 13px; font-weight: 500; color: #fff; margin-right: auto; padding-left: 12px;">Now Playing</span>
-                        <div class="waveform-container">
-                            <div class="wave-bar"></div>
-                            <div class="wave-bar"></div>
-                            <div class="wave-bar"></div>
-                            <div class="wave-bar"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer">
-                <div class="card-caption">Interact with music, alerts, and system notifications fluidly.</div>
-                <div class="plus-action-node" onclick="openModal('Dynamic Island', 'Surfaces timely alerts, live widget timelines, and fluid hardware parameters seamlessly.')">
-                    <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                </div>
-            </div>
-        </div>
+  </main>
 
-        <div class="feature-card">
-            <div class="card-title">Keep info at a glance<br>with the<br>Always-On display.</div>
-            <div class="graphic-engine-box" style="background: #09090b;">
-                <div class="aod-clock-element">9:41</div>
-            </div>
-            <div class="card-footer">
-                <div class="card-caption">Lock screen details remain visible. The screen darkens intelligently to save power.</div>
-                <div class="plus-action-node" onclick="openModal('Always-On Display', 'The lock screen architecture stays glanceable continuously using a low-power 1Hz refresh speed refresh layout.')">
-                    <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="details-overlay">
-        <div class="close-overlay-trigger" onclick="closeModal()">✕</div>
-        <div class="overlay-island-header">
-            <div class="island-inner-indicator"></div>
-        </div>
-        <div class="overlay-body">
-            <h2 id="modal-title" style="font-size: 30px; margin-bottom: 16px; font-weight: 600; letter-spacing: -0.3px;">Feature</h2>
-            <p id="modal-desc" style="color: var(--text-gray); font-size: 16px; line-height: 1.5; max-width: 320px;"></p>
-        </div>
-    </div>
-
-    <div id="idle-safeguard-panel" onclick="resetIdleSystem()">
-        <div class="safeguard-title">Still there?</div>
-        <div class="safeguard-subtitle">Tap anywhere to keep exploring</div>
-        <div class="countdown-timer-container">
-            <span class="countdown-numeric-text" id="timer-digit">15</span>
-            <svg class="progress-ring-svg">
-                <circle class="progress-ring-circle" cx="60" cy="60" r="54"/>
-                <circle class="progress-ring-active-bar" id="spinning-indicator" cx="60" cy="60" r="54"/>
-            </svg>
-        </div>
-    </div>
-
-    <div id="video-screensaver-panel" onclick="wakeFromScreensaver()">
-        <video id="attraction-video" class="screensaver-video" loop muted playsinline>
-            <source src="IPhone.mp4" type="video/mp4">
-        </video>
-        <div class="tap-to-explore-nudge">Tap to Explore</div>
-    </div>
-
-    <script>
-        function openModal(title, text) {
-            const overlay = document.getElementById('details-overlay');
-            document.getElementById('modal-title').innerText = title;
-            document.getElementById('modal-desc').innerText = text;
-            
-            overlay.style.display = 'flex';
-            overlay.offsetHeight; 
-            overlay.classList.add('active');
-        }
-
-        function closeModal() {
-            const overlay = document.getElementById('details-overlay');
-            overlay.classList.remove('active');
-            setTimeout(() => {
-                overlay.style.display = 'none';
-            }, 350);
-        }
-
-        let inactiveTracker;
-        let countdownTracker;
-        let workingSeconds = 15;
-        let isScreensaverActive = false;
-        const totalCircumference = 2 * Math.PI * 54;
-
-        function initializeIdleSystem() {
-            if (isScreensaverActive) return;
-            inactiveTracker = setTimeout(launchSafeguardPanel, 45000);
-        }
-
-        function resetIdleSystem() {
-            if (isScreensaverActive) return;
-            clearTimeout(inactiveTracker);
-            clearInterval(countdownTracker);
-            
-            document.getElementById('idle-safeguard-panel').style.opacity = '0';
-            setTimeout(() => {
-                document.getElementById('idle-safeguard-panel').style.display = 'none';
-            }, 400);
-            
-            const indicator = document.getElementById('spinning-indicator');
-            indicator.style.transition = 'none';
-            indicator.style.strokeDashoffset = 0;
-            
-            workingSeconds = 15;
-            initializeIdleSystem();
-        }
-
-        function launchSafeguardPanel() {
-            const panel = document.getElementById('idle-safeguard-panel');
-            panel.style.display = 'flex';
-            panel.style.opacity = '1';
-            document.getElementById('timer-digit').innerText = workingSeconds;
-            
-            const indicator = document.getElementById('spinning-indicator');
-            indicator.style.transition = 'stroke-dashoffset 15s linear';
-            indicator.style.strokeDashoffset = totalCircumference;
-
-            countdownTracker = setInterval(() => {
-                workingSeconds--;
-                if (workingSeconds >= 0) {
-                    document.getElementById('timer-digit').innerText = workingSeconds;
-                }
-                
-                if (workingSeconds <= 0) {
-                    clearInterval(countdownTracker);
-                    panel.style.opacity = '0';
-                    setTimeout(() => { panel.style.display = 'none'; }, 400);
-                    closeModal();
-                    window.scrollTo({ top: 0 });
-                    launchVideoScreensaver();
-                }
-            }, 1000);
-        }
-
-        function launchVideoScreensaver() {
-            isScreensaverActive = true;
-            const videoPanel = document.getElementById('video-screensaver-panel');
-            const videoEl = document.getElementById('attraction-video');
-            videoPanel.style.display = 'block';
-            videoPanel.offsetHeight; 
-            videoPanel.classList.add('visible');
-            videoEl.play().catch(err => console.log("Video active."));
-        }
-
-        function wakeFromScreensaver() {
-            const videoPanel = document.getElementById('video-screensaver-panel');
-            const videoEl = document.getElementById('attraction-video');
-            videoPanel.classList.remove('visible');
-            setTimeout(() => {
-                videoEl.pause();
-                videoEl.currentTime = 0;
-                videoPanel.style.display = 'none';
-                isScreensaverActive = false;
-                resetIdleSystem();
-            }, 500);
-        }
-
-        ['mousemove', 'touchstart', 'scroll', 'click'].forEach(evt => {
-            window.addEventListener(evt, resetIdleSystem, { passive: true });
-        });
-
-        initializeIdleSystem();
-    </script>
 </body>
 </html>
