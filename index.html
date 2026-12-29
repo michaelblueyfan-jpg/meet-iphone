@@ -4,28 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Discover the new iPhone 14 Pro</title>
-  <!-- Load Tailwind CSS for responsive layout utilities -->
+
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Inter as fallback for SF Pro Display -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     html, body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  overflow: hidden;
-  overscroll-behavior: none;
-  touch-action: pan-x pan-y;
-}
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: pan-x pan-y;
+    }
 
-body {
-  position: fixed;
-  inset: 0;
-}
-    /* Apple-inspired typography and base theme */
     body {
+      position: fixed;
+      inset: 0;
       background-color: #f5f5f7;
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
       color: #000000;
@@ -33,7 +31,11 @@ body {
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Card styling matching Apple widget aesthetics */
+    main {
+      margin-top: 0;
+      padding-top: 16px;
+    }
+
     .promo-card {
       background-color: #ffffff;
       border-radius: 24px;
@@ -52,19 +54,82 @@ body {
       transform: translateY(-1px) scale(0.985);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     }
-    <style>
-  main {
-    margin-top: 0;
-    padding-top: 16px;
-  }
-</style>
+
+    /* Full-screen demo overlay */
+    #demoOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #demoOverlay.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #demoVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #000;
+    }
+
+    /* Spinning loading indicator */
+    #loadingIndicator {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    #loadingIndicator.hidden {
+      opacity: 0;
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #demoOverlay {
+        transition-duration: 0.01ms;
+      }
+
+      .spinner {
+        animation-duration: 2s;
+      }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex items-start justify-center p-0 sm:p-6"
+
+<body class="min-h-screen flex items-start justify-center p-0 sm:p-6">
 
   <!-- Main mobile-style centered container -->
   <main class="w-full max-w-[420px] mx-auto px-6 py-8 flex flex-col items-center">
 
-    <!-- Top Header: Apple Logo -->
+    <!-- Apple Logo -->
     <header class="mb-5">
       <a href="#top" aria-label="Apple" class="inline-block transition-opacity hover:opacity-75">
         <svg height="32" viewBox="0 0 17 20" fill="#000000" xmlns="http://www.w3.org/2000/svg">
@@ -73,43 +138,37 @@ body {
       </a>
     </header>
 
-    <!-- Main Hero Heading -->
+    <!-- Main Heading -->
     <h1 class="text-center font-bold text-[40px] sm:text-[42px] leading-[1.08] tracking-[-0.03em] text-black mb-8 select-none">
       Discover the<br>new<br>iPhone 14 Pro
     </h1>
 
-    <!-- Middle 2-Column Card Grid -->
+    <!-- Two-column cards -->
     <div class="grid grid-cols-2 gap-4 w-full mb-4">
 
-      <!-- Left Card: Compare models -->
       <button type="button" class="promo-card w-full px-3 py-6 flex flex-col items-center justify-between min-h-[168px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-black/10">
         <span class="text-[17px] font-semibold leading-[1.22] tracking-[-0.015em] text-center text-black mt-1">
           Compare<br>models
         </span>
-        <!-- Minimalist line-art SVG: 3 overlapping/side-by-side iPhones -->
+
         <div class="mt-4 flex items-end justify-center">
           <svg width="68" height="46" viewBox="0 0 68 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Leftmost (Largest) iPhone -->
             <rect x="4" y="4" width="21" height="39" rx="3.5" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
             <rect x="11.5" y="6.8" width="6" height="1.6" rx="0.8" fill="#000000"/>
-            <!-- Middle (Medium) iPhone -->
             <rect x="27.5" y="7" width="18" height="36" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
             <rect x="33.8" y="9.6" width="5.4" height="1.5" rx="0.75" fill="#000000"/>
-            <!-- Rightmost (Smallest) iPhone -->
             <rect x="48" y="10.5" width="15.5" height="32.5" rx="2.8" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
             <rect x="53.2" y="13" width="5" height="1.4" rx="0.7" fill="#000000"/>
-            <!-- Small dark bottom border indicator matching reference silhouette -->
             <path d="M51 43h9.5" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </div>
       </button>
 
-      <!-- Right Card: View pricing -->
       <button type="button" class="promo-card w-full px-3 py-6 flex flex-col items-center justify-between min-h-[168px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-black/10">
         <span class="text-[17px] font-semibold leading-[1.22] tracking-[-0.015em] text-center text-black mt-3">
           View pricing
         </span>
-        <!-- Minimalist line-art SVG: Tilted price tag -->
+
         <div class="mt-2 mb-1 flex items-center justify-center">
           <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M26.5 10.5H34.5C36.1569 10.5 37.5 11.8431 37.5 13.5V21.5C37.5 22.2956 37.1839 23.0587 36.6213 23.6213L22.6213 37.6213C21.4497 38.7929 19.5503 38.7929 18.3787 37.6213L10.3787 29.6213C9.20711 28.4497 9.20711 26.5503 10.3787 25.3787L24.3787 11.3787C24.9413 10.8161 25.7044 10.5 26.5 10.5Z" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
@@ -120,13 +179,12 @@ body {
 
     </div>
 
-    <!-- Bottom Full-Width Card: Explore features -->
+    <!-- Explore Features -->
     <section class="promo-card w-full overflow-hidden pt-6 px-4 pb-0 flex flex-col items-center cursor-pointer">
       <h2 class="text-[17px] font-semibold tracking-[-0.015em] text-center text-black mb-5">
         Explore features
       </h2>
 
-      <!-- iPhone 14 Pro Image -->
       <div class="w-full flex justify-center items-end mt-auto -mb-[2px]">
         <img
           src="14-pro.png"
@@ -137,6 +195,106 @@ body {
     </section>
 
   </main>
+
+  <!-- Full-screen Apple demo -->
+  <div id="demoOverlay" aria-label="Apple demo presentation">
+
+    <video
+      id="demoVideo"
+      src="Apple%20At%20Work.mov"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto">
+    </video>
+
+    <div id="loadingIndicator">
+      <div class="spinner"></div>
+    </div>
+
+  </div>
+
+  <script>
+    const IDLE_TIME = 20000;
+
+    const demoOverlay = document.getElementById("demoOverlay");
+    const demoVideo = document.getElementById("demoVideo");
+    const loadingIndicator = document.getElementById("loadingIndicator");
+
+    let idleTimer;
+    let demoActive = false;
+
+    function resetIdleTimer() {
+      if (demoActive) return;
+
+      clearTimeout(idleTimer);
+
+      idleTimer = setTimeout(() => {
+        startDemo();
+      }, IDLE_TIME);
+    }
+
+    function startDemo() {
+      if (demoActive) return;
+
+      demoActive = true;
+      clearTimeout(idleTimer);
+
+      loadingIndicator.classList.remove("hidden");
+      demoOverlay.classList.add("active");
+
+      demoVideo.currentTime = 0;
+
+      const playback = demoVideo.play();
+
+      if (playback !== undefined) {
+        playback.catch(() => {
+          // Keep the loading indicator visible if playback is blocked.
+        });
+      }
+    }
+
+    function stopDemo() {
+      if (!demoActive) return;
+
+      demoActive = false;
+
+      demoOverlay.classList.remove("active");
+
+      demoVideo.pause();
+      demoVideo.currentTime = 0;
+
+      resetIdleTimer();
+    }
+
+    demoVideo.addEventListener("playing", () => {
+      loadingIndicator.classList.add("hidden");
+    });
+
+    demoVideo.addEventListener("waiting", () => {
+      loadingIndicator.classList.remove("hidden");
+    });
+
+    // Touching or clicking the demo returns to the homepage.
+    demoOverlay.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      stopDemo();
+    });
+
+    // Reset the inactivity timer when the user interacts with the page.
+    ["pointerdown", "pointermove", "keydown", "wheel"].forEach(eventName => {
+      document.addEventListener(eventName, () => {
+        if (!demoActive) {
+          resetIdleTimer();
+        }
+      }, { passive: true });
+    });
+
+    // Start the first inactivity countdown.
+    resetIdleTimer();
+  </script>
 
 </body>
 </html>
